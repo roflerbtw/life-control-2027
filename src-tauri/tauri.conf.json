@@ -1,0 +1,52 @@
+{
+  "$schema": "https://schema.tauri.app/config/2",
+  "productName": "LIFE CONTROL 2027",
+  "version": "0.1.0",
+  "identifier": "app.lifecontrol.desktop",
+  "build": {
+    "beforeDevCommand": "npm run dev",
+    "devUrl": "http://localhost:1420",
+    "beforeBuildCommand": "npm run build",
+    "frontendDist": "../dist",
+    "features": ["desktop"]
+  },
+  "app": {
+    "windows": [
+      {
+        "label": "main",
+        "create": false,
+        "title": "LIFE CONTROL 2027 — Распорядок дня",
+        "width": 1280,
+        "height": 850,
+        "decorations": false,
+        "shadow": true,
+        "minWidth": 520,
+        "minHeight": 400,
+        "backgroundColor": "#100f1c"
+      }
+    ],
+    "security": {
+      "csp": "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data:; connect-src ipc: http://ipc.localhost; object-src 'none'; frame-src 'none'; base-uri 'self'",
+      "devCsp": "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data:; connect-src ipc: http://ipc.localhost http://localhost:1420 ws://localhost:1420; object-src 'none'; frame-src 'none'; base-uri 'self'"
+    }
+  },
+  "bundle": {
+    "active": true,
+    "targets": ["nsis"],
+    "icon": ["icons/icon.ico", "icons/32x32.png"],
+    "resources": {
+      "../LICENSE": "licenses/PROJECT-MIT.txt",
+      "../docs/DEPENDENCY-LICENSES.md": "licenses/DEPENDENCY-LICENSES.md",
+      "../resources/licenses/": "licenses/"
+    },
+    "windows": {
+      "allowDowngrades": false,
+      "webviewInstallMode": { "type": "skip" },
+      "nsis": {
+        "installMode": "currentUser",
+        "languages": ["Russian", "English"],
+        "installerHooks": "installer/hooks.nsh"
+      }
+    }
+  }
+}

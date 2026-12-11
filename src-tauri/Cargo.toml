@@ -1,0 +1,44 @@
+[package]
+name = "life-control-core"
+version = "0.1.0"
+edition = "2021"
+license = "MIT"
+
+[lib]
+path = "src/lib.rs"
+
+[[bin]]
+name = "life-control"
+path = "src/main.rs"
+required-features = ["desktop"]
+
+[features]
+desktop = ["dep:tauri", "dep:tauri-build", "dep:windows", "dep:winreg", "dep:webview2-com"]
+startup-diagnostics = ["desktop"]
+
+[dependencies]
+rusqlite = { version = "0.41", features = ["bundled", "backup", "fallible_uint"] }
+serde_json = "1.0.157"
+serde = { version = "1", features = ["derive"] }
+sha2 = "0.10"
+chrono = { version = "0.4", default-features = false, features = ["std"] }
+chrono-tz = "0.10"
+tauri = { version = "2", optional = true, features = ["tray-icon"] }
+tempfile = "3"
+
+[target.'cfg(windows)'.dependencies]
+winreg = { version = "0.56", optional = true }
+webview2-com = { version = "0.39", optional = true }
+windows = { version = "0.62", optional = true, features = [
+  "Data_Xml_Dom", "Foundation", "Globalization", "UI_Notifications",
+  "Wdk_System_SystemServices", "Win32_Foundation", "Win32_Security", "Win32_System_Com",
+  "Win32_System_Com_StructuredStorage", "Win32_System_Threading",
+  "Win32_System_Diagnostics_ToolHelp", "Win32_System_RemoteDesktop", "Win32_System_SystemInformation",
+  "Win32_Storage_FileSystem", "Win32_System_Variant", "Win32_System_WinRT", "Win32_UI_Shell", "Win32_UI_Shell_PropertiesSystem",
+  "Win32_UI_Controls_Dialogs", "Win32_UI_Input_KeyboardAndMouse", "Win32_UI_WindowsAndMessaging"
+] }
+
+[build-dependencies]
+tauri-build = { version = "2", optional = true , features = [] }
+
+

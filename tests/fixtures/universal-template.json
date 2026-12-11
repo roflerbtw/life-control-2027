@@ -1,0 +1,23 @@
+{
+  "format":"life-control-template","version":1,"name":"Example routine",
+  "rules":{"on_time":100,"late":80,"missed":0,"grace_minutes":30},
+  "categories":[{"id":"custom","name":"Personal category","color":"#9580ab","icon":"star"}],
+  "schedules":[
+    {"name":"Monday","weekdays":[1],"tasks":[
+      {"id":"a","title":"Example activity","description":"A neutral example","category":"custom","required":true,"start":"09:00","end":"10:00","duration_minutes":60,"subtasks":["First part","Second part"],"reminders":[-5,0]},
+      {"id":"b","title":"Flexible activity","category":null,"required":false,"start":null,"end":null,"duration_minutes":15,"parallel":true}
+    ]},
+    {"name":"One-off","weekdays":[],"tasks":[
+      {"id":"c","title":"Across midnight","category":null,"required":true,"start":"23:30","end":"00:30","end_day_offset":1,"once_on":"2030-01-07","grace_minutes":10}
+    ]}
+  ],
+  "goals":[
+    {"id":"g1","title":"Check goal","kind":"check","required":true,"target":null,"unit":null,"config":{}},
+    {"id":"g2","title":"Quantity goal","kind":"quantity","required":false,"target":3,"unit":"items","config":{}},
+    {"id":"g3","title":"Duration goal","kind":"duration","required":true,"target":600,"unit":"seconds","config":{}},
+    {"id":"g4","title":"Composite goal","kind":"composite","required":true,"target":null,"unit":null,"config":{"parts":[{"title":"A","target":2},{"title":"B","target":1}]}}
+  ],
+  "learning":["Example subject"],
+  "books":[{"title":"Example book","author":null,"pages":null,"current_page":null}],
+  "marathons":[{"title":"Example challenge","starts_on":"2030-01-01","ends_on":"2030-01-05","target":85}]
+}
